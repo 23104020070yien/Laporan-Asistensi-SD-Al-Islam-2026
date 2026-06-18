@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laporan MBKM Asistensi Mengajar — SD Al-Islam Yogyakarta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Amiri:wght@400;700&family=Work+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --ink:#1c2b22;
+  --ink-soft:#4b5a52;
+  --emerald:#1b4d3e;
+  --emerald-deep:#0e2d24;
+  --emerald-pale:#e7eee9;
+  --gold:#bb9248;
+  --gold-bright:#d9b876;
+  --gold-pale:#f1e6c9;
+  --paper:#f8f3e7;
+  --paper-deep:#efe6d2;
+  --maroon:#7a2a2a;
+  --maroon-pale:#f1ded9;
+  --rule: rgba(28,43,34,0.14);
+  --shadow: 0 18px 40px -22px rgba(14,45,36,0.35);
+  --display: 'Fraunces', serif;
+  --arabic: 'Amiri', serif;
+  --body: 'Work Sans', sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+}
+
+*{ box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--body);
+  font-size:16px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+img{ max-width:100%; display:block; }
+a{ color:inherit; }
+::selection{ background:var(--gold-pale); }
+
+h1,h2,h3,h4{ font-family:var(--display); font-weight:600; margin:0; color:var(--emerald-deep); }
+.arabic{ font-family:var(--arabic); direction:rtl; unicode-bidi:embed; }
+.eyebrow{
+  font-family:var(--mono);
+  font-size:11.5px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--gold);
+  font-weight:600;
+}
+.lede{ color:var(--ink-soft); font-size:17px; max-width:640px; }
+
+/* ---------- layout shell ---------- */
+.shell{ display:flex; min-height:100vh; }
+
+.rail{
+  width:64px;
+  flex:none;
+  background:var(--emerald-deep);
+  position:sticky;
+  top:0;
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:22px 0;
+  gap:6px;
+  z-index:50;
+}
+.rail__mark{
+  width:30px; height:30px; margin-bottom:18px; opacity:.92;
+}
+.rail__tab{
+  width:40px; height:40px;
+  border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-family:var(--mono); font-size:12px; font-weight:600;
+  color:var(--gold-pale); opacity:.55;
+  text-decoration:none;
+  border:1px solid transparent;
+  transition:opacity .25s, border-color .25s, background .25s;
+}
+.rail__tab:hover, .rail__tab.active{
+  opacity:1;
+  border-color:var(--gold);
+  background:rgba(187,146,72,0.12);
+}
+.rail__spacer{ flex:1; }
+.rail__foot{
+  font-family:var(--mono); font-size:9px; color:var(--gold); opacity:.6;
+  writing-mode:vertical-rl; letter-spacing:.12em; text-transform:uppercase;
+  margin-bottom:6px;
+}
+
+.main{ flex:1; min-width:0; }
+
+/* mobile top rail */
+.rail-mobile{
+  display:none;
+  position:sticky; top:0; z-index:50;
+  background:var(--emerald-deep);
+  overflow-x:auto;
+  white-space:nowrap;
+  padding:10px 14px;
+  gap:18px;
+}
+.rail-mobile a{
+  display:inline-block;
+  font-family:var(--mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase;
+  color:var(--gold-pale); opacity:.65; text-decoration:none; margin-right:18px;
+}
+.rail-mobile a.active{ opacity:1; color:var(--gold-bright); }
+
+@media (max-width: 880px){
+  .rail{ display:none; }
+  .rail-mobile{ display:block; }
+}
+
+/* ---------- ornaments ---------- */
+.knot{ display:block; }
+.divider{
+  display:flex; align-items:center; gap:18px;
+  margin:64px 0 40px;
+  color:var(--gold);
+}
+.divider::before, .divider::after{
+  content:""; flex:1; height:1px; background:var(--rule);
+}
+.divider svg{ flex:none; width:22px; height:22px; opacity:.8; }
+
+.corner{ position:absolute; width:34px; height:34px; opacity:.55; }
+.corner.tl{ top:14px; left:14px; }
+.corner.br{ top:auto; bottom:14px; right:14px; left:auto; transform:rotate(180deg); }
+
+/* ---------- section scaffolding ---------- */
+.section{ position:relative; padding:84px 8vw 10px; max-width:1180px; margin:0 auto; }
+.section--narrow{ max-width:880px; }
+.bab-head{ margin-bottom:48px; }
+.bab-num{
+  font-family:var(--mono); font-size:13px; color:var(--gold); letter-spacing:.18em;
+  display:block; margin-bottom:10px;
+}
+.bab-title{ font-size:clamp(28px,4vw,44px); line-height:1.08; }
+.bab-title em{ font-style:italic; color:var(--gold); font-weight:500; }
+
+.folio{
+  background:#fffdf8;
+  border:1px solid var(--rule);
+  border-radius:4px;
+  box-shadow:var(--shadow);
+  padding:38px 40px;
+  position:relative;
+}
+
+.grid2{ display:grid; grid-template-columns:1fr 1fr; gap:28px; }
+.grid3{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+@media (max-width:760px){ .grid2,.grid3{ grid-template-columns:1fr; } }
+
+.card{
+  background:#fffdf8;
+  border:1px solid var(--rule);
+  border-radius:4px;
+  padding:26px 26px;
+  box-shadow:var(--shadow);
+}
+.card h4{ font-size:18px; margin-bottom:10px; }
+.card p{ color:var(--ink-soft); font-size:15px; margin:0; }
+
+.tag{
+  display:inline-flex; align-items:center; gap:6px;
+  font-family:var(--mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase;
+  color:var(--emerald); background:var(--emerald-pale);
+  border-radius:999px; padding:4px 10px; margin-bottom:14px;
+}
+
+/* ledger table */
+.ledger{ width:100%; border-collapse:collapse; font-size:14.5px; }
+.ledger caption{ text-align:left; font-family:var(--mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--gold); margin-bottom:10px; }
+.ledger th, .ledger td{ text-align:left; padding:10px 14px; border-bottom:1px solid var(--rule); }
+.ledger th{ font-family:var(--mono); font-size:11.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--emerald); background:var(--emerald-pale); }
+.ledger tr:hover td{ background:rgba(187,146,72,0.06); }
+.ledger-wrap{ overflow-x:auto; border:1px solid var(--rule); border-radius:4px; background:#fffdf8; box-shadow:var(--shadow); }
+
+.stat-strip{ display:flex; gap:0; border:1px solid var(--rule); border-radius:4px; overflow:hidden; background:#fffdf8; box-shadow:var(--shadow); }
+.stat{ flex:1; padding:22px 18px; border-right:1px solid var(--rule); }
+.stat:last-child{ border-right:none; }
+.stat .n{ font-family:var(--display); font-size:30px; color:var(--emerald-deep); }
+.stat .l{ font-family:var(--mono); font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-soft); }
+
+.bars{ display:flex; align-items:flex-end; gap:14px; height:140px; padding-top:10px; }
+.bar{ flex:1; display:flex; flex-direction:column; align-items:center; gap:8px; }
+.bar .col{ width:100%; background:linear-gradient(180deg,var(--gold-bright),var(--gold)); border-radius:3px 3px 0 0; }
+.bar .yr{ font-family:var(--mono); font-size:10.5px; color:var(--ink-soft); }
+.bar .val{ font-family:var(--mono); font-size:11px; color:var(--emerald-deep); font-weight:600; }
+
+.pill-list{ display:flex; flex-wrap:wrap; gap:8px; }
+.pill{ font-size:13px; padding:6px 13px; border-radius:999px; border:1px solid var(--rule); background:#fffdf8; }
+
+blockquote.kata-mutiara{
+  margin:34px 0 0; padding:24px 28px; border-left:3px solid var(--gold);
+  background:var(--gold-pale); border-radius:0 4px 4px 0;
+}
+blockquote.kata-mutiara .arabic{ font-size:22px; color:var(--emerald-deep); margin-bottom:6px; }
+blockquote.kata-mutiara .tr{ color:var(--ink-soft); font-size:14px; font-style:italic; }
+
+footer{
+  background:var(--emerald-deep); color:var(--gold-pale);
+  padding:60px 8vw 40px; margin-top:90px;
+}
+footer .colophon{ max-width:1180px; margin:0 auto; display:flex; justify-content:space-between; gap:30px; flex-wrap:wrap; }
+footer h4{ color:var(--gold-bright); font-size:15px; margin-bottom:10px; }
+footer p{ color:rgba(241,230,201,0.7); font-size:13.5px; margin:0; max-width:420px; }
+footer .credit{ font-family:var(--mono); font-size:11px; letter-spacing:.06em; opacity:.6; margin-top:30px; }
+
+@media (max-width:760px){
+  .section{ padding:60px 6vw 10px; }
+  .folio{ padding:26px 22px; }
+}
+</style>
+</head>
+<body>
+
+<div class="shell">
+
+  <!-- desktop rail -->
+  <nav class="rail" id="rail">
+    <svg class="rail__mark" viewBox="0 0 100 100"><use href="#knot-mark"/></svg>
+    <a href="#hero" class="rail__tab" data-sec="hero">•</a>
+    <a href="#pengantar" class="rail__tab" data-sec="pengantar">KP</a>
+    <a href="#bab1" class="rail__tab" data-sec="bab1">I</a>
+    <a href="#bab2" class="rail__tab" data-sec="bab2">II</a>
+    <a href="#bab3" class="rail__tab" data-sec="bab3">III</a>
+    <a href="#bab4" class="rail__tab" data-sec="bab4">IV</a>
+    <a href="#bab5" class="rail__tab" data-sec="bab5">V</a>
+    <a href="#lampiran" class="rail__tab" data-sec="lampiran">L</a>
+    <div class="rail__spacer"></div>
+    <div class="rail__foot">MBKM · 2026</div>
+  </nav>
+
+  <!-- mobile rail -->
+  <nav class="rail-mobile" id="railMobile">
+    <a href="#hero" data-sec="hero">Cover</a>
+    <a href="#pengantar" data-sec="pengantar">Pengantar</a>
+    <a href="#bab1" data-sec="bab1">Bab I</a>
+    <a href="#bab2" data-sec="bab2">Bab II</a>
+    <a href="#bab3" data-sec="bab3">Bab III</a>
+    <a href="#bab4" data-sec="bab4">Bab IV</a>
+    <a href="#bab5" data-sec="bab5">Bab V</a>
+    <a href="#lampiran" data-sec="lampiran">Lampiran</a>
+  </nav>
+
+  <main class="main">
+
+<!-- SVG defs -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <g id="knot-mark">
+      <path d="M50 8 L70 28 L50 48 L30 28 Z" fill="none" stroke="#d9b876" stroke-width="3"/>
+      <path d="M50 52 L70 72 L50 92 L30 72 Z" fill="none" stroke="#d9b876" stroke-width="3"/>
+      <circle cx="50" cy="50" r="6" fill="#d9b876"/>
+    </g>
+    <g id="corner-ornament">
+      <path d="M2 30 L2 2 L30 2" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="M2 16 Q16 16 16 2" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <circle cx="2" cy="2" r="2.4" fill="currentColor"/>
+    </g>
+    <g id="div-rosette">
+      <rect x="2" y="2" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" transform="rotate(45 10 10)"/>
+      <circle cx="10" cy="10" r="3" fill="currentColor"/>
+    </g>
+  </defs>
+</svg>
+
+<!-- ============ HERO ============ -->
+<section class="section" id="hero" style="padding-top:0; max-width:none;">
+  <div style="background:radial-gradient(circle at 80% 0%, rgba(187,146,72,0.16), transparent 55%), linear-gradient(160deg,var(--emerald-deep),var(--emerald) 70%); color:var(--paper); padding:70px 8vw 90px; position:relative; overflow:hidden;">
+    <svg class="corner tl" style="color:var(--gold)" viewBox="0 0 34 34"><use href="#corner-ornament"/></svg>
+    <svg class="corner br" style="color:var(--gold)" viewBox="0 0 34 34"><use href="#corner-ornament"/></svg>
+
+    <div style="max-width:1180px; margin:0 auto; display:flex; justify-content:space-between; align-items:flex-start; gap:40px; flex-wrap:wrap;">
+      <div style="display:flex; gap:18px; align-items:center;">
+        <img src="data:image/png;base64,__UIN_LOGO__" alt="Logo UIN Sunan Kalijaga" style="width:54px; height:54px;">
+        <div style="font-family:var(--mono); font-size:11px; letter-spacing:.1em; color:var(--gold-pale); line-height:1.5;">
+          UNIVERSITAS ISLAM NEGERI<br>SUNAN KALIJAGA YOGYAKARTA<br>
+          <span style="opacity:.7">Pendidikan Bahasa Arab · FITK</span>
+        </div>
+      </div>
+      <img src="data:image/png;base64,__SD_LOGO__" alt="Logo SD Al-Islam Yogyakarta" style="width:46px; height:48px;">
+    </div>
+
+    <div style="max-width:1180px; margin:64px auto 0;">
+      <span class="eyebrow" style="color:var(--gold-bright)">Laporan Kelompok · MBKM 2026</span>
+      <h1 style="color:var(--paper); font-size:clamp(36px,6vw,68px); line-height:1.03; margin-top:14px; max-width:880px;">
+        Asistensi Mengajar <em style="font-style:italic; color:var(--gold-bright);">Bahasa Arab</em><br>di SD Al-Islam Yogyakarta
+      </h1>
+      <p style="color:rgba(248,243,231,0.78); font-size:18px; max-width:600px; margin-top:22px;">
+        Catatan perjalanan dua bulan empat mahasiswa Pendidikan Bahasa Arab membangun kelas yang hidup —
+        dari modul ajar, papan ular tangga mufradat, hingga ruang guru SD Al-Islam.
+      </p>
+
+      <div style="display:flex; gap:34px; flex-wrap:wrap; margin-top:46px; font-family:var(--mono); font-size:12.5px; color:var(--gold-pale);">
+        <div>NADYA LUCKY C.<br><span style="opacity:.55">23104020004</span></div>
+        <div>QONITA HAYYIN F.<br><span style="opacity:.55">23104020070</span></div>
+        <div>MUHAMMAD IHSANUDDIN<br><span style="opacity:.55">23104020091</span></div>
+        <div>MUH. ANNAS AL-IRSYAD<br><span style="opacity:.55">23104020100</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- SECTIONS-PLACEHOLDER -->
+  </main>
+</div>
+
+<script>
+/* SCRIPT-PLACEHOLDER */
+</script>
+</body>
+</html>
